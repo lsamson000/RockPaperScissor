@@ -5,25 +5,25 @@ let humanChoice, computerChoice;
 let humanScore = 0;
 let computerScore = 0;
 
-playRound();
-playRound();
-playRound();
-decideWinner();
+let rock = document.querySelector("#Rock");
+let scissor = document.querySelector("#Scissor");
+let paper = document.querySelector("#Paper");
+let div = document.querySelector("div");
 
-
+document.body.addEventListener("click", (e) => {if(e.target = "button"){playRound(e)}} )
+// rock.addEventListener("click", (e) => playRound(e));
+// scissor.addEventListener("click", (e) => playRound(e));
+// paper.addEventListener("click", (e) => playRound(e));
 
 function getComputerChoice(){
-    let x = Math.floor(Math.random()*3+1,0)
-    console.log("rand is ",x);
+    let x = Math.floor(Math.random()*3+1,0);
     if(x==1){console.log("Paper"); return "Paper";}
     else if(x==2){console.log("Scissor"); return "Scissor";}
     else if(x==3){console.log("Rock"); return "Rock";};
 }
 
-function getHumanChoice(){
-    x=prompt("input choice");
-    x=x[0].toUpperCase()+x.slice(1).toLowerCase();
-    return x;
+function getHumanChoice(e){
+    return e.target.id;
 }
 
 function updateScore(){
@@ -44,16 +44,15 @@ function updateScore(){
 }
 }
 
-function playRound(){
+function playRound(e){
     computerChoice = getComputerChoice();
-    humanChoice = getHumanChoice();
-    console.log("HC: ",humanChoice, "CC: ", computerChoice)
+    humanChoice = getHumanChoice(e);
     updateScore();
-    console.log("HS:", humanScore, " CS", computerScore)
+    div.textContent="human choice: "+humanChoice+ " computer choice: "+ computerChoice+ " human score: "+ humanScore+ " computer score: "+ computerScore;
+    if(humanScore>4) decideWinner();
 }
 
 function decideWinner(){
-    if(humanScore>computerScore){console.log("Winner is: human")}
-    else if(humanScore<computerScore){console.log("Winner is: computer")}
-    else{console.log("Equals")}
+    if(humanScore>computerScore){div.textContent="Winner is: human"}
+    else if(humanScore<computerScore){div.textContent="Winner is: computer"}
 }
